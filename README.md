@@ -1,3 +1,5 @@
+[![Go Reference](https://pkg.go.dev/badge/github.com/Jille/channelz.svg)](https://pkg.go.dev/github.com/Jille/channelz)
+
 # channelz
 
 This go library renders a few webpages for inspecting the [gRPC channelz data](https://github.com/grpc/proposal/blob/master/A14-channelz.md).
