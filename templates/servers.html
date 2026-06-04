@@ -1,0 +1,27 @@
+<h1>channelz servers</h1>
+<table>
+	<tr>
+		<th>Server</th>
+		<th>Calls started</th>
+		<th>Failures / total</th>
+		<th>Last call started</th>
+		<th>Sockets</th>
+	</tr>
+	{{ range .Server }}
+	<tr>
+		<td><a href="../server/{{.Ref.ServerId}}/">#{{.Ref.ServerId}} {{.Ref.Name}}</a></td>
+		<td>{{.Data.CallsStarted}}</td>
+		<td>{{.Data.CallsFailed}} / {{add .Data.CallsSucceeded .Data.CallsFailed}}{{ showPercentage .Data.CallsFailed (add .Data.CallsSucceeded .Data.CallsFailed)}}</td>
+		<td>{{formatTime .Data.LastCallStartedTimestamp}}</td>
+		<td>
+			{{range .ListenSocket}}
+				<a href="../socket/{{.SocketId}}/">#{{.SocketId}} {{.Name}}</a>
+			{{end}}
+		</td>
+	</tr>
+	{{ end }}
+	{{ if not .End }}
+	<tr>
+		<td colspan="6">... and more</td>
+	{{ end }}
+</table>

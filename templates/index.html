@@ -1,0 +1,48 @@
+<h1>channelz clients</h1>
+<table>
+	<tr>
+		<th>Channel</th>
+		<th>State</th>
+		<th>Target</th>
+		<th>Calls started</th>
+		<th>Failures / total</th>
+		<th>Last call started</th>
+		<th>Channel refs</th>
+		<th>Subchannel refs</th>
+		<th>Socket refs</th>
+	</tr>
+	{{ range .Channel }}
+	<tr>
+		<td><a href="channel/{{.Ref.ChannelId}}/">#{{.Ref.ChannelId}} {{.Ref.Name}}</a></td>
+		<td>{{.Data.State.State}}</td>
+		<td>{{.Data.Target}}</td>
+		<td>{{.Data.CallsStarted}}</td>
+		<td>{{.Data.CallsFailed}} / {{add .Data.CallsSucceeded .Data.CallsFailed}}{{ showPercentage .Data.CallsFailed (add .Data.CallsSucceeded .Data.CallsFailed)}}</td>
+		<td>{{formatTime .Data.LastCallStartedTimestamp}}</td>
+		<td>
+			{{range .ChannelRef}}
+				<a href="channel/{{.ChannelId}}/">#{{.ChannelId}}</a>
+			{{end}}
+		</td>
+		<td>
+			{{range .SubchannelRef}}
+				<a href="subchannel/{{.SubchannelId}}/">#{{.SubchannelId}}</a>
+			{{end}}
+		</td>
+		<td>
+			{{range .SocketRef}}
+				<a href="socket/{{.SocketId}}/">#{{.SocketId}}</a>
+			{{end}}
+		</td>
+	</tr>
+	{{ end }}
+	{{ if not .End }}
+	<tr>
+		<td colspan="9">... and more</td>
+	{{ end }}
+</table>
+
+<br />
+<p>
+	<a href="servers/">Servers</a>
+</p>

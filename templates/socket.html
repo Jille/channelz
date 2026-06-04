@@ -1,0 +1,97 @@
+<h1>Socket #{{.Socket.Ref.SocketId}} {{.Socket.Ref.Name}}</h1>
+<table class="properties-table">
+	<tr>
+		<th>Remote name</th>
+		<td>{{ .Socket.RemoteName }}</td>
+	</tr>
+{{ if .Socket.Remote }}
+	<tr>
+		<th>Remote address</th>
+		<td>{{ formatAddress .Socket.Remote }}</td>
+	</tr>
+{{ end }}
+	<tr>
+		<th>Local address</th>
+		<td>{{ formatAddress .Socket.Local }}</td>
+	</tr>
+	<tr>
+		<th>Security</th>
+		<td>{{ formatSecurity .Socket.Security }}</td>
+	</tr>
+	<tr>
+		<th>Streams started</th>
+		<td>{{.Socket.Data.StreamsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Streams succeeded</th>
+		<td>{{.Socket.Data.StreamsSucceeded}}{{ showPercentage .Socket.Data.StreamsSucceeded (add .Socket.Data.StreamsSucceeded .Socket.Data.StreamsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Streams failed</th>
+		<td>{{.Socket.Data.StreamsFailed}}{{ showPercentage .Socket.Data.StreamsFailed (add .Socket.Data.StreamsSucceeded .Socket.Data.StreamsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Streams unfinished</th>
+		<td>{{sub .Socket.Data.StreamsStarted (add .Socket.Data.StreamsSucceeded .Socket.Data.StreamsFailed)}}{{ showPercentage (sub .Socket.Data.StreamsStarted (add .Socket.Data.StreamsSucceeded .Socket.Data.StreamsFailed)) .Socket.Data.StreamsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Last local stream created</th>
+		<td>{{formatTime .Socket.Data.LastLocalStreamCreatedTimestamp}}</td>
+	</tr>
+	<tr>
+		<th>Last remote stream created</th>
+		<td>{{formatTime .Socket.Data.LastRemoteStreamCreatedTimestamp}}</td>
+	</tr>
+	<tr>
+		<th>Last message sent</th>
+		<td>{{formatTime .Socket.Data.LastMessageSentTimestamp}}</td>
+	</tr>
+	<tr>
+		<th>Last message received</th>
+		<td>{{formatTime .Socket.Data.LastMessageReceivedTimestamp}}</td>
+	</tr>
+	<tr>
+		<th>Messages sent</th>
+		<td>{{.Socket.Data.MessagesSent}}</td>
+	</tr>
+	<tr>
+		<th>Messages received</th>
+		<td>{{.Socket.Data.MessagesReceived}}</td>
+	</tr>
+	<tr>
+		<th>Keep alives sent</th>
+		<td>{{.Socket.Data.KeepAlivesSent}}</td>
+	</tr>
+	{{ if .Socket.Data.LocalFlowControlWindow }}
+	<tr>
+		<th>Local flow control window</th>
+		<td>{{.Socket.Data.LocalFlowControlWindow.Value}}</td>
+	</tr>
+	{{ end }}
+	{{ if .Socket.Data.RemoteFlowControlWindow }}
+	<tr>
+		<th>Remote flow control window</th>
+		<td>{{.Socket.Data.RemoteFlowControlWindow.Value}}</td>
+	</tr>
+	{{ end }}
+	{{ if .Socket.Data.ReceivedGoawayError }}
+	<tr>
+		<th>Received goaway error</th>
+		<td>{{.Socket.Data.ReceviedGoawayError.Value}}</td>
+	</tr>
+	{{ end }}
+	<tr>
+		<th>Peer max concurrent streams</th>
+		<td>{{.Socket.Data.PeerMaxConcurrentStreams}}</td>
+	</tr>
+	<tr>
+		<th>Socket options</th>
+		<td>
+			<ul>
+			{{range .Socket.Data.Option}}
+				<li>{{.Name}}: {{.Value}}{{if .Additional}} (<pre>{{.Additional}}</pre>){{end}}</li>
+			{{end}}
+			</ul>
+		</td>
+	</tr>
+</table>

@@ -1,0 +1,58 @@
+<h1>Server #{{.Server.Ref.ServerId}} {{.Server.Ref.Name}}</h1>
+<table class="properties-table">
+	{{ if .Server.Data.Trace }}
+	<tr>
+		<th>Created</th>
+		<td>{{formatTime .Server.Data.Trace.CreationTimestamp}}</td>
+	</tr>
+	{{ end }}
+	<tr>
+		<th>Calls started</th>
+		<td>{{.Server.Data.CallsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Calls succeeded</th>
+		<td>{{.Server.Data.CallsSucceeded}}{{ showPercentage .Server.Data.CallsSucceeded (add .Server.Data.CallsSucceeded .Server.Data.CallsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Calls failed</th>
+		<td>{{.Server.Data.CallsFailed}}{{ showPercentage .Server.Data.CallsFailed (add .Server.Data.CallsSucceeded .Server.Data.CallsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Calls unfinished</th>
+		<td>{{sub .Server.Data.CallsStarted (add .Server.Data.CallsSucceeded .Server.Data.CallsFailed)}}{{ showPercentage (sub .Server.Data.CallsStarted (add .Server.Data.CallsSucceeded .Server.Data.CallsFailed)) .Server.Data.CallsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Last started call</th>
+		<td>{{formatTime .Server.Data.LastCallStartedTimestamp}}</td>
+	</tr>
+	<tr>
+		<th>Sockets</th>
+		<td>
+			{{range .Server.ListenSocket}}
+				<a href="../../socket/{{.SocketId}}/">#{{.SocketId}} {{.Name}}</a>
+			{{end}}
+		</td>
+	</tr>
+</table>
+
+{{ if .Server.Data.Trace }}
+<h2>Events ({{.Server.Data.Trace.NumEventsLogged}})</h2>
+<table>
+{{ range .Server.Data.Trace.Events }}
+	<tr>
+		<td>{{formatTime .Timestamp}}</td>
+		<td>{{.Severity}}</td>
+		<td>
+			{{if .GetChannelRef}}
+				<a href="../../channel/{{.GetChannelRef.ChannelId}}/">channel #{{.GetChannelRef.ChannelId}}</a>
+			{{end}}
+			{{if .GetSubchannelRef}}
+				<a href="../../subchannel/{{.GetSubchannelRef.SubchannelId}}/">subchannel #{{.GetSubchannelRef.SubchannelId}}</a>
+			{{end}}
+		</td>
+		<td>{{.Description}}</td>
+	</tr>
+{{ end }}
+</table>
+{{end}}

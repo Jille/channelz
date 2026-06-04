@@ -1,0 +1,86 @@
+<h1>Subchannel #{{.Subchannel.Ref.SubchannelId}} {{.Subchannel.Ref.Name}}</h1>
+<table class="properties-table">
+	<tr>
+		<th>State</th>
+		<td>{{.Subchannel.Data.State.State}}</td>
+	</tr>
+	<tr>
+		<th>Target</th>
+		<td>{{.Subchannel.Data.Target}}</td>
+	</tr>
+	{{ if .Subchannel.Data.Trace }}
+	<tr>
+		<th>Created</th>
+		<td>{{formatTime .Subchannel.Data.Trace.CreationTimestamp}}</td>
+	</tr>
+	{{ end }}
+	<tr>
+		<th>Calls started</th>
+		<td>{{.Subchannel.Data.CallsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Calls succeeded</th>
+		<td>{{.Subchannel.Data.CallsSucceeded}}{{ showPercentage .Subchannel.Data.CallsSucceeded (add .Subchannel.Data.CallsSucceeded .Subchannel.Data.CallsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Calls failed</th>
+		<td>{{.Subchannel.Data.CallsFailed}}{{ showPercentage .Subchannel.Data.CallsFailed (add .Subchannel.Data.CallsSucceeded .Subchannel.Data.CallsFailed)}}</td>
+	</tr>
+	<tr>
+		<th>Calls unfinished</th>
+		<td>{{sub .Subchannel.Data.CallsStarted (add .Subchannel.Data.CallsSucceeded .Subchannel.Data.CallsFailed)}}{{ showPercentage (sub .Subchannel.Data.CallsStarted (add .Subchannel.Data.CallsSucceeded .Subchannel.Data.CallsFailed)) .Subchannel.Data.CallsStarted}}</td>
+	</tr>
+	<tr>
+		<th>Last started call</th>
+		<td>{{formatTime .Subchannel.Data.LastCallStartedTimestamp}}</td>
+	</tr>
+	{{ if .Subchannel.Data.MaxConnectionsPerSubchannel }}
+	<tr>
+		<th>Max connections per subchannel</th>
+		<td>{{.Subchannel.Data.MaxConnectionsPerSubchannel}}</td>
+	</tr>
+	{{ end }}
+	<tr>
+		<th>Channels</th>
+		<td>
+			{{range .Subchannel.ChannelRef}}
+				<a href="../../channel/{{.ChannelId}}/">#{{.ChannelId}}</a>
+			{{end}}
+		</td>
+	</tr>
+	<tr>
+		<th>Subchannels</th>
+		<td>
+			{{range .Subchannel.SubchannelRef}}
+				<a href="../../subchannel/{{.SubchannelId}}/">#{{.SubchannelId}}</a>
+			{{end}}
+		</td>
+	</tr>
+	<tr>
+		<th>Sockets</th>
+		<td>
+			{{range .Subchannel.SocketRef}}
+				<a href="../../socket/{{.SocketId}}/">#{{.SocketId}} {{.Name}}</a>
+			{{end}}
+		</td>
+	</tr>
+</table>
+
+<h2>Events ({{.Subchannel.Data.Trace.NumEventsLogged}})</h2>
+<table>
+{{ range .Subchannel.Data.Trace.Events }}
+	<tr>
+		<td>{{formatTime .Timestamp}}</td>
+		<td>{{.Severity}}</td>
+		<td>
+			{{if .GetChannelRef}}
+				<a href="../../channel/{{.GetChannelRef.ChannelId}}/">channel #{{.GetChannelRef.ChannelId}}</a>
+			{{end}}
+			{{if .GetSubchannelRef}}
+				<a href="../../subchannel/{{.GetSubchannelRef.SubchannelId}}/">subchannel #{{.GetSubchannelRef.SubchannelId}}</a>
+			{{end}}
+		</td>
+		<td>{{.Description}}</td>
+	</tr>
+{{ end }}
+</table>
