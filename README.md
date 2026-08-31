@@ -10,4 +10,4 @@ Usage is simple:
 channelz.Handle(http.DefaultServeMux, "/channelz/", channelz.ThisProcess())
 ```
 
-It is inspired by https://github.com/rantav/go-grpc-channelz. The main feature added was inspecting the current process even if doesn't run a gRPC server.
+It is inspired by https://github.com/rantav/go-grpc-channelz. The main feature added was inspecting the current process even if it doesn't run a gRPC server.
